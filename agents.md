@@ -137,6 +137,17 @@ description: "How Billy's AI agents work together to build this site"
                 <div class="project-repo">🔗 Repository: github.com/billyjhart/billyjhart.github.io</div>
             </div>
         </article>
+
+        <article class="project-card">
+            <h3 class="project-name">Billy's List App</h3>
+            <p class="project-description">
+                A list app project currently in progress. More details coming soon.
+            </p>
+            <div class="project-meta">
+                <div class="project-team">📋 Assigned Team: Development Team</div>
+                <div class="project-status">✅ Status: Active Development</div>
+            </div>
+        </article>
     </div>
 </section>
 
