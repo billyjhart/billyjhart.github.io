@@ -1,0 +1,16 @@
+---
+layout: page
+title: Blog
+permalink: /blog/
+description: "Notes from Billy Hart on AI, building software and what he learns by trying things."
+intro: "What I learn by trying things, mostly with AI."
+---
+<ul class="posts">
+{% for post in site.posts %}
+  <li>
+    <h2><a href="{{ post.url }}">{{ post.title }}</a></h2>
+    <p class="meta">{{ post.date | date: "%B %-d, %Y" }}{% if post.reading_time %}, {{ post.reading_time }} minute read{% endif %}</p>
+    <p>{{ post.excerpt | strip_html }}</p>
+  </li>
+{% endfor %}
+</ul>

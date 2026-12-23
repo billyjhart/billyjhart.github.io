@@ -1,78 +1,31 @@
-# Billy Hart - Technology Solution Architect
+# billyjhart.me
 
-**Technology Solution Architect specializing in AI-enabled enterprise solutions.** Currently advancing agentic AI implementation as Technology Solution Architect Manager at Accenture.
+The personal website of Billy Hart, Technology Solution Architect.
+Live at **https://billyjhart.me**.
 
-This repository contains my professional portfolio website, built using an innovative agent-based development system that demonstrates practical AI workflow implementation.
+This is the second version. A team of AI agents built the first one in March 2026, and it is
+kept in full at [billyjhart.me/archive/march-2026](https://billyjhart.me/archive/march-2026/).
+Billy rebuilt it with Claude Opus 5.6 in December 2026.
 
-## 🚀 Live Site
+## Where things are
 
-**[Visit billyjhart.me →](https://billyjhart.me)**
+| Path | What it is |
+|---|---|
+| `index.html` | Home page, including the earlier years shown by the slider |
+| `then-and-now.html` | Comparison of the March and December versions |
+| `_posts/` | Blog posts, one Markdown file each |
+| `blog.html`, `privacy.md`, `404.html` | The other pages |
+| `agents.md`, `projects.md` | Redirects from the old addresses |
+| `_layouts/`, `_includes/` | Page templates and the menu |
+| `assets/css/site.css` | All the styles |
+| `assets/js/years.js` | The year slider |
+| `archive/march-2026/` | The frozen March site. Please don't edit it |
 
-## 🤖 Built with Agent-Based Development
+## Publishing
 
-This site showcases a working implementation of agentic AI in software development. Rather than traditional solo development, this project uses a coordinated system of AI agents:
+GitHub Pages builds the site with Jekyll whenever `main` changes. Make changes on a branch and
+merge them with a pull request.
 
-- **Orchestrator** - Routes tasks and manages team coordination
-- **Designer** - Creates UI/UX specifications and design systems  
-- **Developer** - Implements features from design specifications
-- **Tester** - Validates quality and accessibility compliance
-
-**Why this matters:** This approach demonstrates practical AI workflow automation in real software delivery, moving beyond proof-of-concept to production implementation.
-
-[**Learn more about the agent system →**](https://billyjhart.github.io/agents)
-
-## 🛠 Technical Implementation
-
-### Technology Stack
-- **Framework:** Jekyll (GitHub Pages compatible)
-- **Styling:** SCSS with responsive design system
-- **Deployment:** GitHub Pages (automated)
-- **Performance:** Optimized for resource-constrained environments
-- **Accessibility:** WCAG AA compliance
-
-### Architecture Highlights
-- **Component-based design system** - Consistent, maintainable UI patterns
-- **Performance-first approach** - Optimized for Raspberry Pi deployment
-- **Semantic HTML structure** - Accessible and SEO-friendly
-- **Mobile-responsive design** - Works across all device types
-
-### Project Structure
-```
-├── _config.yml           # Jekyll configuration
-├── _layouts/             # Page templates
-├── _includes/            # Reusable components  
-├── _sass/                # SCSS styling system
-├── assets/               # Images and compiled assets
-├── index.md              # Homepage content
-├── agents.md             # Agent system documentation
-├── blog.md               # Blog index
-└── privacy.md            # Privacy policy
-```
-
-## 🔗 Connect & Collaborate
-
-- **LinkedIn:** [linkedin.com/in/billyhart](https://www.linkedin.com/in/billyhart/)
-- **Professional Inquiries:** Contact via LinkedIn for collaboration opportunities
-- **Technical Questions:** Open an issue for development-related discussions
-
----
-
-## About This Repository
-
-This repository demonstrates the practical application of agentic AI in software development while serving as a professional portfolio. The agent-based development approach represents a forward-looking implementation of AI workflow automation in real-world software delivery.
-
-**Key Innovation:** Moving beyond traditional AI proof-of-concepts to demonstrate controlled, practical AI workflows in production software development.
-
-The live site provides comprehensive information about enterprise architecture capabilities, recent AI implementation work, and professional background.
-
-### Contributing
-
-While this is a personal portfolio, I'm open to discussions about the agent-based development approach or Jekyll implementation patterns. Feel free to open an issue for technical questions or reach out via LinkedIn for professional collaboration.
-
-### License
-
-Content and code in this repository are available under MIT License. Feel free to reference the technical implementation patterns, though please credit appropriately for any substantial reuse.
-
----
-
-*Built using Billy's Agent System - demonstrating practical agentic AI in software development*
+To preview on your own computer, install [Jekyll](https://jekyllrb.com/) with the
+`jekyll-feed`, `jekyll-redirect-from`, `jekyll-seo-tag` and `jekyll-sitemap` gems, then run
+`jekyll serve` and open http://localhost:4000.

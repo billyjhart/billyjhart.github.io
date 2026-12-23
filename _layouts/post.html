@@ -1,33 +1,16 @@
 ---
 layout: default
 ---
-
-<article class="post-content container">
-    <nav style="margin-bottom: 2rem;">
-        <a href="{{ '/blog' | relative_url }}">← Back to Blog</a>
-    </nav>
-    
-    <header>
-        <div class="post-meta">
-            <span>{{ page.author | default: site.author.name }}</span>
-            <span class="meta-separator"></span>
-            <span>{{ page.date | date: "%Y-%m-%d" }}</span>
-            <span class="meta-separator"></span>
-            <span>{{ page.read_time | default: "5 min" }}</span>
-        </div>
-        <h1>{{ page.title }}</h1>
-        {% if page.categories %}
-        <div class="post-categories" style="margin-bottom: 2rem;">
-            {% for category in page.categories %}
-            <span class="badge">{{ category }}</span>
-            {% endfor %}
-        </div>
-        {% endif %}
-    </header>
-    
-    <section>
-        {{ content }}
-    </section>
-    
-    {% include author-card.html %}
-</article>
+<header class="band">
+  {% include nav.html %}
+  <div class="wrap band-body">
+    <h1 class="post-title">{{ page.title }}</h1>
+    {% if page.subtitle %}<p class="lead">{{ page.subtitle }}</p>{% endif %}
+    <p class="meta">{{ page.date | date: "%B %-d, %Y" }}{% if page.reading_time %}, {{ page.reading_time }} minute read{% endif %}</p>
+  </div>
+</header>
+<main id="main" class="wrap prose">
+{% if page.note %}<p class="note">{{ page.note | markdownify | remove: '<p>' | remove: '</p>' }}</p>{% endif %}
+{{ content }}
+<p class="more"><a href="/blog/">More from the blog</a></p>
+</main>
