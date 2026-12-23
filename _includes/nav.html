@@ -1,0 +1,8 @@
+<nav class="nav wrap" aria-label="Main">
+  {% unless page.url == '/' %}<a class="nav-name" href="/">Billy Hart</a>{% endunless %}
+  <ul>
+    {% for item in site.navigation %}
+    <li><a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.name }}</a></li>
+    {% endfor %}
+  </ul>
+</nav>

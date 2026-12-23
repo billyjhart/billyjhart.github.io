@@ -1,73 +1,61 @@
-# Jekyll Configuration for billyjhart.github.io
-
 # Site settings
-title: "Billy Hart – Technology Solution Architect"
-description: "Technology Solution Architect specializing in AI-enabled enterprise solutions across Finance, Telecom, and Healthcare. Currently advancing agentic AI implementation."
+title: Billy Hart
+tagline: Technology Solution Architect
+description: "Billy Hart has been building software since 1996. He is a Technology Solution Architect Manager at Accenture, putting AI to work inside large organizations."
+url: "https://billyjhart.me"
 baseurl: ""
-url: "https://billyjhart.github.io"
+lang: en
+timezone: America/New_York
 
-# Author information
 author:
   name: Billy Hart
-  title: Technology Solution Architect
-  bio: "Architect scalable enterprise systems across Finance, Telecom, and Healthcare. Lead development teams delivering complex solutions. Currently advancing agentic AI implementation."
   linkedin: "https://www.linkedin.com/in/billyhart/"
-  image: "/assets/images/billy-memoji.jpg"
 
 # Build settings
 markdown: kramdown
 highlighter: rouge
-sass:
-  sass_dir: _sass
-  style: compressed
-
-# Plugins (GitHub Pages compatible)
 plugins:
   - jekyll-feed
-  - jekyll-sitemap
+  - jekyll-redirect-from
   - jekyll-seo-tag
+  - jekyll-sitemap
 
-# Collections
 collections:
   posts:
     output: true
     permalink: /blog/:title/
 
-# Defaults
 defaults:
+  # The archived March 2026 site stays out of search results
+  - scope:
+      path: "archive"
+    values:
+      sitemap: false
+  - scope:
+      path: "assets/fonts"
+    values:
+      sitemap: false
   - scope:
       path: ""
       type: "posts"
     values:
-      layout: "post"
-      author: "Billy Hart"
+      layout: post
   - scope:
       path: ""
-      type: "pages"
     values:
-      layout: "page"
+      image: /assets/images/share.png
 
-# Exclude from processing
 exclude:
   - README.md
   - Gemfile
   - Gemfile.lock
-  - node_modules
-  - vendor
-  - deploy
 
-# Navigation
 navigation:
-  - name: Portfolio
-    url: /
-  - name: Agent System
-    url: /agents
+  - name: Work
+    url: /#work
   - name: Projects
-    url: /projects
+    url: /#projects
   - name: Blog
-    url: /blog
-
-# Performance optimizations for Pi deployment
-future: false
-show_drafts: false
-limit_posts: 10
+    url: /blog/
+  - name: Then and now
+    url: /then-and-now/

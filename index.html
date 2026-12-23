@@ -1,0 +1,157 @@
+---
+layout: default
+description: "Billy Hart has been building software since 1996. He is a Technology Solution Architect Manager at Accenture, putting AI to work inside large organizations."
+---
+<header class="top">
+  <div id="stage">
+    <div class="today">
+      {% include nav.html %}
+      <div class="wrap hero">
+        <div class="hero-text">
+          <h1>Billy<br>Hart</h1>
+          <p>I've been building software since 1996, and the tools have never been this good. Today I'm a Technology Solution Architect Manager at Accenture, putting AI to work inside large organizations.</p>
+          <a class="button" href="{{ site.author.linkedin }}">Connect on LinkedIn</a>
+        </div>
+        <img src="/assets/images/memoji.webp" width="562" height="579" alt="Billy's memoji, smiling with a thumbs up">
+      </div>
+    </div>
+  </div>
+
+  <div class="years" id="years" hidden>
+    <div class="wrap">
+      <label for="year">Drag to see this page in another year</label>
+      <input id="year" type="range" min="0" max="3" step="1" value="3">
+      <div class="stops">
+        <button type="button">1996</button>
+        <button type="button">2006</button>
+        <button type="button">March 2026</button>
+        <button type="button">Today</button>
+      </div>
+      <p id="year-note" aria-live="polite"></p>
+    </div>
+  </div>
+</header>
+
+<template id="y1996">
+  <div class="y1996">
+    <h1>Welcome to Billy Hart's Home Page!</h1>
+    <hr>
+    <img src="/assets/images/memoji-1996.png" width="84" height="86" alt="Billy's memoji as a chunky, low resolution picture">
+    <p>Hi! My name is Billy and I write software. This page looks best in a 640 by 480 window, so please resize accordingly.</p>
+    <nav aria-label="Main">
+      <a href="#work">My Work</a>
+      <a href="#projects">Cool Projects</a>
+      <a href="/blog/">My Writings</a>
+      <a href="{{ site.author.linkedin }}">Contact Me</a>
+    </nav>
+    <hr>
+    <p><b>This page is under construction.</b> <i>It always will be.</i></p>
+  </div>
+</template>
+
+<template id="y2006">
+  <div class="y2006">
+    <div class="y2006-page">
+      <div class="y2006-head">
+        <h1>billy hart</h1>
+        <p>software, teams and the occasional rounded corner</p>
+      </div>
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
+        <a href="/blog/">Weblog</a>
+      </nav>
+      <div class="y2006-body">
+        <div class="y2006-pic">
+          <img src="/assets/images/memoji.webp" width="562" height="579" alt="Billy's memoji with a glossy reflection">
+          <img src="/assets/images/memoji.webp" width="562" height="579" alt="">
+        </div>
+        <div class="y2006-news">
+          <h2>Big news: I've joined Accenture</h2>
+          <p>Ten years of consulting, systems analysis and IT management, and now a new chapter leading software delivery teams.</p>
+          <a href="{{ site.author.linkedin }}">Say hello</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="y2026">
+  <div class="y2026">
+    <div class="y2026-bar">
+      <div>
+        <b>Billy Hart</b>
+        <nav aria-label="March 2026 site">
+          <a href="/archive/march-2026/">Portfolio</a>
+          <a href="/archive/march-2026/agents">Agent System</a>
+          <a href="/archive/march-2026/projects/">Projects</a>
+          <a href="/archive/march-2026/blog/">Blog</a>
+        </nav>
+      </div>
+    </div>
+    <div class="y2026-body">
+      <img src="/archive/march-2026/assets/images/billy-memoji.jpg" width="200" height="200" alt="Billy's memoji in a black circle">
+      <div>
+        <h1>Billy Hart</h1>
+        <p class="y2026-sub">Technology Solution Architect | AI-Enabled Enterprise Solutions</p>
+        <p>I architect enterprise data and application solutions that solve complex business challenges across multiple industries. As a Technology Solution Architect Manager at Accenture, I deliver scalable systems that drive value while staying current with emerging technologies like agentic AI.</p>
+        <a href="/archive/march-2026/">Visit the whole March 2026 site</a>
+      </div>
+    </div>
+  </div>
+</template>
+
+<main id="main">
+  <section id="work" class="wrap section">
+    <h2>What I do</h2>
+    <dl class="rows">
+      <div><dt>Enterprise architecture</dt><dd>I design data and application platforms for complicated businesses, and the integrations that keep them talking to each other.</dd></div>
+      <div><dt>AI that does real work</dt><dd>I build agentic workflows and controlled automation into enterprise applications, always with a human in the lead.</dd></div>
+      <div><dt>Leading teams and programs</dt><dd>I lead technical teams from the first requirement through delivery, and turn business questions into plans people can build.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap section career">
+    <h2>Thirty years, to scale</h2>
+    <ol>
+      <li style="--years: 10"><p class="span">1996 to 2006</p><h3>Consulting and IT leadership</h3><p>Software developer, systems analyst, IT manager and independent consultant.</p></li>
+      <li style="--years: 13"><p class="span">2006 to 2019</p><h3>Accenture, leading delivery teams</h3><p>From team lead to associate manager, running software teams and implementations for enterprise clients.</p></li>
+      <li style="--years: 7"><p class="span">2019 to today</p><h3>Accenture, solution architect</h3><p>Architecture for development teams across business domains, now with AI in the mix.</p></li>
+    </ol>
+  </section>
+
+  <section id="projects" class="projects">
+    <div class="wrap">
+      <div class="projects-text">
+        <h2>Things I've built</h2>
+        <h3>Billy's List App</h3>
+        <p>A shared grocery and to-do list that stays in sync while two people shop from it. Share a list by email, edit items in place, switch between dark and light.</p>
+        <a class="button" href="https://billyjhart.me/billys-list-app/">Open the app</a>
+        <h3>This website, twice</h3>
+        <p>In March 2026 a team of AI agents built the first version. In December I rebuilt it with one assistant. Put the two side by side and judge for yourself.</p>
+        <a class="text-link" href="/then-and-now/">Compare then and now</a>
+      </div>
+      <div class="phone"><img src="/assets/images/projects/billys-list-app.jpg" width="591" height="1280" loading="lazy" alt="Billy's List App showing a shared grocery list"></div>
+    </div>
+  </section>
+
+  <div class="wrap section pair">
+    <section>
+      <h2>From the blog</h2>
+      <ul class="links">
+        {% for post in site.posts limit: 3 %}
+        <li><h3><a href="{{ post.url }}">{{ post.title }}</a></h3><p>{{ post.date | date: "%B %-d, %Y" }}. {{ post.teaser | default: post.excerpt | strip_html }}</p></li>
+        {% endfor %}
+      </ul>
+    </section>
+    <section>
+      <h2>Credentials</h2>
+      <ul class="links">
+        <li><h3><a href="https://www.credly.com/badges/a98cac48-e924-4e50-8c9e-2e777cfe9d74/linked_in_profile">Reinvention with Agentic AI</a></h3><p>Accenture, January 2026</p></li>
+        <li><h3><a href="https://skillsoft.digitalbadges.skillsoft.com/1c2ef4ab-73f0-45f4-a880-da394d7c1e30">Agentic AI in Action: Controlled Workflows with LangGraph</a></h3><p>Skillsoft, January 2026</p></li>
+        <li><h3><a href="https://www.credly.com/badges/522f47c7-ab0f-4160-87ee-def74fae32c2/linked_in_profile">People Leadership Credential, Level 1</a></h3><p>Accenture, January 2025</p></li>
+      </ul>
+    </section>
+  </div>
+</main>
+<script src="/assets/js/years.js"></script>

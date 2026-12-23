@@ -10,6 +10,8 @@ excerpt: "A technology architect's honest journey learning OpenClaw AI automatio
 seo_title: "Getting Started With OpenClaw: AI Automation for Technology Professionals"
 seo_description: "A technology architect's honest journey learning OpenClaw AI automation, from initial setup through building a functional AI agent team. Includes security considerations, cost optimization, and practical implementation insights."
 reading_time: 9
+teaser: "How a podcast and an idle Raspberry Pi turned into a team of AI agents."
+note: "This post is about the March 2026 version of my site. You can still [visit it in the archive](/archive/march-2026/)."
 featured: true
 comments: true
 ---
