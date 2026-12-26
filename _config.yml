@@ -35,6 +35,11 @@ collections:
 
 # Defaults
 defaults:
+  # The archived March 2026 site stays out of search results
+  - scope:
+      path: "archive"
+    values:
+      sitemap: false
   - scope:
       path: ""
       type: "posts"
