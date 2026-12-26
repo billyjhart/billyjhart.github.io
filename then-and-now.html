@@ -1,0 +1,45 @@
+---
+layout: default
+title: Then and now
+permalink: /then-and-now/
+description: "Billy Hart's website in March 2026, built by a team of AI agents, next to the December 2026 rebuild with one assistant."
+---
+<header class="band band-tall">
+  {% include nav.html %}
+  <div class="wrap band-body">
+    <h1>Same site, nine months apart</h1>
+    <p class="lead">In March 2026 I directed a team of AI agents to build this website, and I was thrilled with it. In December I rebuilt it with a single assistant. Drag the slider to see both.</p>
+  </div>
+</header>
+<main id="main" class="wrap compare">
+  <div class="wipe" id="wipe">
+    <img src="/assets/images/december-2026-home.jpg" width="1264" height="800" alt="The December 2026 home page, bright yellow with a very large name">
+    <img class="wipe-old" src="/assets/images/march-2026-home.jpg" width="1264" height="800" alt="The March 2026 home page, dark navy with blue accents">
+    <span class="wipe-line" aria-hidden="true"></span>
+  </div>
+  <div class="wipe-ends" aria-hidden="true"><span>March 2026</span><span>December 2026</span></div>
+  <input id="wipe-range" type="range" min="0" max="100" value="50" aria-label="How much of the March 2026 version to show">
+
+  <h2>What changed</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="March and December compared">
+    <table>
+      <thead><tr><td></td><th scope="col">March</th><th scope="col">December</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Tools</th><td>OpenClaw, with Codex 5.3 and Opus 4.6</td><td>Claude, with Opus 5.6</td></tr>
+        <tr><th scope="row">Who did the work</th><td>Five agents: an orchestrator, a designer, a developer, a tester and a communications strategist</td><td>One assistant</td></tr>
+        <tr><th scope="row">Where it ran</th><td>A Raspberry Pi 4</td><td>The cloud</td></tr>
+        <tr><th scope="row">How it went live</th><td>37 commits between February 27 and March 24</td><td>Pull requests that I previewed and merged on GitHub</td></tr>
+        <tr><th scope="row">My job</th><td>Splitting up the roles, directing the agents and restoring context between sessions</td><td>Reacting to mockups, making the calls and approving each step</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="actions"><a class="button" href="/archive/march-2026/">Visit the March 2026 site</a> <a class="text-link" href="/blog/getting-started-with-openclaw/">Read how the agents built it</a></p>
+</main>
+<script>
+  (function () {
+    var wipe = document.getElementById('wipe'), range = document.getElementById('wipe-range');
+    function draw() { wipe.style.setProperty('--at', range.value + '%'); }
+    range.addEventListener('input', draw);
+    draw();
+  })();
+</script>

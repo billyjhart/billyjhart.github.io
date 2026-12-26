@@ -10,6 +10,7 @@ excerpt: "A quick real-world lesson from model switching in OpenClaw: why model 
 seo_title: "When Model Drift Breaks Your Vibe-Coding Flow | Billy J Hart"
 seo_description: "A practical lesson from model switching in OpenClaw while vibe-coding a web app, with before/after screenshots and guidance on backup and recovery."
 reading_time: 4
+teaser: "My agents swapped models overnight and made a mess of my app."
 featured: false
 comments: true
 thumbnail: /assets/images/blog/model-drift-vibe-coding/before.jpeg
