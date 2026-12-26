@@ -121,6 +121,8 @@ input[type=range]::-moz-range-thumb{box-sizing:border-box;width:44px;height:44px
 .prose hr{border:0;border-top:2px solid;margin:2em 0}
 .prose>h2:first-child{margin-top:0}
 .note{padding:16px 20px;background:#FEF0CC}
+blockquote{margin:0 0 1.4em;padding:20px 24px;background:#FEF0CC}
+.prose blockquote p{margin:0}
 .more{margin-top:3em!important;font-weight:700}
 .image-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:24px}
 .image-card{margin:0}
