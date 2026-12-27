@@ -89,6 +89,8 @@ input[type=range]::-moz-range-thumb{box-sizing:border-box;width:44px;height:44px
 .projects p{margin:0 0 20px}
 .projects .button{background:var(--yellow);color:var(--navy);margin-bottom:48px}
 .projects .text-link{margin-top:-8px}
+.projects .actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-bottom:48px}
+.projects .actions>*{margin:0}
 .projects :focus-visible,.footer :focus-visible{outline-color:#fff}
 .phone{flex:0 0 300px;height:560px;margin-left:auto;align-self:flex-end;overflow:hidden;border:10px solid var(--navy);border-bottom:0;border-radius:36px 36px 0 0}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:56px 72px}
