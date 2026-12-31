@@ -19,7 +19,15 @@ Billy rebuilt it with Claude Opus 5.6 in December 2026.
 | `_layouts/`, `_includes/` | Page templates and the menu |
 | `assets/css/site.css` | All the styles |
 | `assets/js/years.js` | The year slider |
+| `arrow-escape/` | Billy's Arrow Escape, the puzzle game. Raise the number in its `sw.js` whenever a file there changes |
+| `_arrow-escape-tools/` | Scripts that make new game levels. Not published |
 | `archive/march-2026/` | The frozen March site. Please don't edit it |
+
+## License
+
+Billy's Arrow Escape (`arrow-escape/` and `_arrow-escape-tools/`) is free to use under the
+[MIT License](arrow-escape/LICENSE.txt). Its Figtree font has its own license, in
+`arrow-escape/fonts/`. The MIT License does not cover the rest of this site.
 
 ## Publishing
 
