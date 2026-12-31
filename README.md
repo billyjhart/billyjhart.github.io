@@ -19,6 +19,8 @@ Billy rebuilt it with Claude Opus 5.6 in December 2026.
 | `_layouts/`, `_includes/` | Page templates and the menu |
 | `assets/css/site.css` | All the styles |
 | `assets/js/years.js` | The year slider |
+| `arrow-escape/` | Billy's Arrow Escape, the puzzle game. Raise the number in its `sw.js` whenever a file there changes |
+| `_arrow-escape-tools/` | Scripts that make new game levels. Not published |
 | `archive/march-2026/` | The frozen March site. Please don't edit it |
 
 ## Publishing
