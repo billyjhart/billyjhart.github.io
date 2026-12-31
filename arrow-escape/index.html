@@ -31,7 +31,7 @@ button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
 header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:52px;padding:0 8px;flex:none}
 #pick{justify-self:start;height:44px;padding:0 10px;font-weight:700;white-space:nowrap}
 #pick svg{width:11px;margin-left:5px}
-#lives{display:flex;gap:4px}#lives svg{width:22px;height:22px;fill:var(--bad);transition:fill .2s,transform .3s}#lives .off{fill:var(--dot);transform:scale(.8)}
+#lives{display:flex;gap:4px}@media(max-width:350px){#lives{gap:1px}#lives svg{width:18px!important}}#lives svg{width:22px;height:22px;fill:var(--bad);transition:fill .2s,transform .3s}#lives .off{fill:var(--dot);transform:scale(.8)}
 .r{justify-self:end;display:flex}.r button{width:44px;height:44px;display:grid;place-items:center;border-radius:12px}.r button:active,#pick:active{background:var(--soft)}
 .r svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 main{flex:1;position:relative;overflow:hidden}
@@ -81,12 +81,15 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;touch-action:none;disp
 <script>
 {
 const LEVELS=window.LEVELS,CHAP=['Diamond','Heart','Ball','Star','Moon','Arrow','Ghost','Knight'];
-const MAXL=3,$=i=>document.getElementById(i),DX={R:1,L:-1,U:0,D:0},DY={R:0,L:0,U:-1,D:1},KEY='arrow-escape-v2';
+// three lives, and five on the big boards of chapters 7 and 8
+const maxLives=i=>i>=150?5:3,$=i=>document.getElementById(i),DX={R:1,L:-1,U:0,D:0},DY={R:0,L:0,U:-1,D:1},KEY='arrow-escape-v2';
 const cv=$('c'),g=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let save={cur:0,b:{}};try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.b)save=s}catch{}
 function migrate(){if(!(save.v>=200)){save.v=200;save.cur=0}
 // chapters 2 to 8 were redrawn: keep what was cleared, drop half-played old boards
-if(save.v===200){save.v=201;for(const k in save.b)if(k[0]==='L'&&+k.slice(1)>25)save.b[k]={...save.b[k],out:[],wait:[],lives:MAXL,miss:0,hints:0}}}
+if(save.v===200){save.v=201;for(const k in save.b)if(k[0]==='L'&&+k.slice(1)>25)save.b[k]={...save.b[k],out:[],wait:[],lives:3,miss:0,hints:0}}
+// chapters 7 and 8 went from three lives to five: boards already started get the extra two
+if(save.v===201){save.v=202;for(const k in save.b)if(k[0]==='L'&&+k.slice(1)>150&&save.b[k].lives>0)save.b[k].lives+=2}}
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch{}};
 let col={};const colours=()=>{const s=getComputedStyle(document.body);for(const k of['bg','ink','dot','go','bad','wait']){g.fillStyle='#000';const p=document.createElement('i');p.style.color=`var(--${k})`;document.body.append(p);col[k]=getComputedStyle(p).color;p.remove()}};
 
@@ -98,10 +101,10 @@ function parse(l){return l.lines.map(([x,y,m],id)=>{const c=[[x,y]];for(const d 
   return{id,c,dx,dy,ray,n:c.length}})}
 const at=(x,y)=>y*L.w+x;
 function load(i,fresh){save.cur=i;L=LEVELS[i];lines=parse(L);const b=save.b[L.id];
-  st=save.b[L.id]=b&&!fresh&&b.lives>0&&!(b.out.length>=lines.length)?b:{out:[],wait:[],lives:MAXL,miss:0,hints:0,won:b&&b.won};
+  st=save.b[L.id]=b&&!fresh&&b.lives>0&&!(b.out.length>=lines.length)?b:{out:[],wait:[],lives:maxLives(i),miss:0,hints:0,won:b&&b.won};
   const out=new Set(st.out);own=new Map();for(const p of lines){p.out=out.has(p.id);if(!p.out)for(const[x,y]of p.c)own.set(at(x,y),p.id)}
   waits=new Set((st.wait||[]).filter(i=>!out.has(i)));fly=[];bumps=[];hintId=-1;peek=null;over=false;$('nm').textContent='Level '+(i+1);$('end').classList.remove('on');$('levels').classList.remove('on');hud();fit(true);store();draw()}
-function hud(){$('lives').innerHTML=Array.from({length:MAXL},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<st.lives?'':'off'}"><path d="M12 21C5 15.500 2.500 12 2.500 8.300 2.500 5.400 4.700 3.500 7.200 3.500c2 0 3.700 1.100 4.800 3 1.100-1.900 2.800-3 4.800-3 2.500 0 4.700 1.900 4.700 4.800C21.500 12 19 15.500 12 21z"/></svg>`).join('');
+function hud(){$('lives').innerHTML=Array.from({length:maxLives(save.cur)},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<st.lives?'':'off'}"><path d="M12 21C5 15.500 2.500 12 2.500 8.300 2.500 5.400 4.700 3.500 7.200 3.500c2 0 3.700 1.100 4.800 3 1.100-1.900 2.800-3 4.800-3 2.500 0 4.700 1.900 4.700 4.800C21.500 12 19 15.500 12 21z"/></svg>`).join('');
   $('lives').setAttribute('aria-label',st.lives+' lives left');$('bar').firstChild.style.width=100*st.out.length/lines.length+'%'}
 const blocker=p=>{for(let i=0;i<p.ray.length;i++){const o=own.get(at(...p.ray[i]));if(o!==undefined)return{o,i}}return null};
 
@@ -225,7 +228,7 @@ const sum=b=>b.reduce((a,x)=>(a*31+x)%251,7);
 function toCode(){const b=new Uint8Array(51);for(let i=0;i<200;i++)b[i>>2]|=(save.b['L'+(i+1)]?.won||0)<<(i%4*2);b[50]=sum(b.subarray(0,50));return'AE1-'+btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_')}
 function fromCode(s){s=s.replace(/\s/g,'');if(!s.startsWith('AE1-'))return null;try{const b=Uint8Array.from(atob(s.slice(4).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));if(b.length!==51||b[50]!==sum(b.subarray(0,50)))return null;return Array.from({length:200},(_,i)=>Math.min(2,b[i>>2]>>(i%4*2)&3))}catch{return null}}
 $('copy').onclick=async()=>{const c=toCode();try{await navigator.clipboard.writeText(c);$('msg').textContent='Copied. Paste it into the game on your other device.'}catch{$('code').value=c;$('code').select();$('msg').textContent='Your code is in the box above. Copy it from there.'}};
-$('use').onclick=()=>{const w=fromCode($('code').value);if(!w){$('msg').textContent='That code is not complete. Copy it again and paste the whole thing.';return}let n=0;w.forEach((v,i)=>{if(!v)return;const k='L'+(i+1),b=save.b[k]||(save.b[k]={out:[],wait:[],lives:MAXL,miss:0,hints:0});if(!b.won)n++;b.won=Math.max(b.won||0,v)});$('code').value='';
+$('use').onclick=()=>{const w=fromCode($('code').value);if(!w){$('msg').textContent='That code is not complete. Copy it again and paste the whole thing.';return}let n=0;w.forEach((v,i)=>{if(!v)return;const k='L'+(i+1),b=save.b[k]||(save.b[k]={out:[],wait:[],lives:maxLives(i),miss:0,hints:0});if(!b.won)n++;b.won=Math.max(b.won||0,v)});$('code').value='';
   if(!lines.some(p=>p.out)){const next=LEVELS.findIndex(l=>!save.b[l.id]?.won);if(next>=0)load(next)}store();menu();$('msg').textContent=n?`Added ${n} cleared ${n===1?'level':'levels'}.`:'You already had all of those.'};
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(installed)navigator.storage?.persist?.().catch(()=>{});
