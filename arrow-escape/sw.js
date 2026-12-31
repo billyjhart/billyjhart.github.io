@@ -16,7 +16,7 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || !url.href.startsWith(self.registration.scope)) return;
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const key = e.request.mode === 'navigate' ? self.registration.scope : e.request;
+    const key = e.request.mode === 'navigate' && /\/(index\.html)?$/.test(url.pathname) ? self.registration.scope : e.request;
     return (await cache.match(key, { ignoreSearch: true })) || fetch(e.request);
   })());
 });

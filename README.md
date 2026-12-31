@@ -23,6 +23,12 @@ Billy rebuilt it with Claude Opus 5.6 in December 2026.
 | `_arrow-escape-tools/` | Scripts that make new game levels. Not published |
 | `archive/march-2026/` | The frozen March site. Please don't edit it |
 
+## License
+
+Billy's Arrow Escape (`arrow-escape/` and `_arrow-escape-tools/`) is free to use under the
+[MIT License](arrow-escape/LICENSE.txt). Its Figtree font has its own license, in
+`arrow-escape/fonts/`. The MIT License does not cover the rest of this site.
+
 ## Publishing
 
 GitHub Pages builds the site with Jekyll whenever `main` changes. Make changes on a branch and
