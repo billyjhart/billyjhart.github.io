@@ -46,13 +46,18 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;touch-action:none;disp
 .card{text-align:center;max-width:340px}.card h1{font-size:40px;line-height:1.05;font-weight:800;margin:0 0 8px}.card p{margin:0 0 22px;color:var(--mute);font-size:17px}
 .big{background:var(--ink);color:var(--bg);min-height:50px;padding:0 26px;border-radius:25px;font-weight:700}.sub{min-height:44px;padding:0 18px;color:var(--mute);font-weight:500}
 #end{background:var(--bg)}#end .card{max-width:440px;width:100%}#end.w h1{font-size:19px;color:var(--go);margin:0}#end.w p{font-size:15px;margin:2px 0 0}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#party{background:var(--bg);z-index:3}#party .card{max-width:440px;width:100%}#shape{display:block;width:min(74vw,42vh,320px);height:min(74vw,42vh,320px);margin:0 auto 22px}#party h1{font-size:clamp(32px,10vw,46px);animation:pop .6s cubic-bezier(.2,1.7,.4,1) both}
+#end.p h1{font-size:clamp(40px,13vw,58px);line-height:1;animation:pop .6s cubic-bezier(.2,1.7,.4,1) both}#end.p #q{padding:clamp(18px,6vh,56px) 4px}
+@media(max-height:560px){#shape{width:30vh;height:30vh;margin-bottom:12px}#party h1{font-size:30px}}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
 #q{display:none;margin:0;padding:clamp(28px,8vh,72px) 4px}#end.w #q{display:block}#qt{margin:0;font-weight:700;font-size:clamp(25px,7.6vw,38px);line-height:1.2;text-wrap:balance}#qt.l{font-size:clamp(21px,6vw,30px)}#qa{margin-top:18px;color:var(--mute);font-size:16px}#qa:empty{display:none}
-#hello,#get{background:var(--bg);z-index:3}#hello img{display:block;margin:0 auto 20px;border-radius:24px;border:1px solid var(--dot)}
+#hello,#get{background:var(--bg);z-index:5}#hello img{display:block;margin:0 auto 20px;border-radius:24px;border:1px solid var(--dot)}
 #how{text-align:left;font-size:17px}#how ol{margin:0;padding-left:24px}#how li{margin:0 0 12px}#how p{text-align:left;font-size:16px}
 #more{padding:34px 0 40px}#more h2{font-size:20px;font-weight:800;margin:0 0 6px}#more section+section{margin-top:28px}#more .big{margin-top:2px}#more input{width:100%;height:48px;border:2px solid var(--dot);border-radius:12px;background:var(--bg);color:var(--ink);font:16px inherit;font-family:inherit;padding:0 12px;margin:0 0 10px;-webkit-user-select:text;user-select:text}#more label{display:block;font-weight:700;margin:18px 0 6px}#more .row{display:flex;gap:8px;flex-wrap:wrap}#msg{min-height:24px;margin:10px 0 0!important}
 .card .row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 #levels .in{width:100%;max-width:560px}#levels h1{font-size:32px;line-height:1.05;font-weight:800;margin:0 0 4px}#levels p{margin:0 0 16px;color:var(--mute)}
-#levels{place-items:start center;background:var(--bg)}
+#levels{z-index:4!important;place-items:start center;background:var(--bg)}
 #grid section{padding:22px 0 0}#grid h2{font-size:20px;font-weight:800;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline}#grid h2 small{font-size:14px;font-weight:500;color:var(--mute)}
 #grid div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 #grid button{background:var(--soft);border-radius:12px;height:54px;font-weight:700;font-size:17px;position:relative;padding:0}
@@ -70,12 +75,14 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;touch-action:none;disp
 <main><label id="pad" for="sw"><canvas id="c" aria-label="Puzzle board"></canvas></label><div id="tip" class="no" role="status"></div>
 <div class="ov" id="hello"><div class="card"><img src="icons/icon-192.png" width="104" height="104" alt=""><h1>Billy's Arrow Escape</h1><p>200 puzzles. Send every arrow off the board, in the right order. Free, works offline, no ads and no tracking.</p><div class="row"><button class="big" data-install>Install the game</button><button class="sub" id="here">Play it here</button></div></div></div>
 <div class="ov" id="get"><div class="card"><h1>Install the game</h1><div id="how"></div><div class="row"><button class="big" id="got">Done</button></div></div></div>
+<div class="ov" id="party"><div class="card"><canvas id="shape" aria-hidden="true"></canvas><h1 id="pt"></h1><p id="pp"></p><div class="row"><button class="big" id="on">Keep going</button></div></div></div>
 <div class="ov" id="end"><div class="card"><h1 id="et"></h1><p id="ep"></p><figure id="q"><blockquote id="qt"></blockquote><figcaption id="qa"></figcaption></figure><div class="row"><button class="big" id="go"></button><button class="sub" id="alt"></button></div></div></div>
 <div class="ov" id="levels"><div class="in"><h1>Billy's Arrow Escape</h1><p id="tot"></p><div class="row top"><button class="sub" id="restart">Restart level</button><button class="sub" id="close">Back to level</button></div><div id="grid"></div>
 <div id="more"><section id="gets"><h2>Install the game</h2><p>Keep it on your phone or computer and play with no connection.</p><button class="big" data-install>Show me how</button></section>
 <section><h2>Move your progress</h2><p>Your progress lives only on this device. To carry your cleared levels to another one, copy this code there.</p><div class="row"><button class="big" id="copy">Copy my code</button></div><label for="code">Have a code? Paste it here</label><input id="code" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button class="big" id="use">Add those levels</button></div><p id="msg" role="status"></p></section>
 <section><h2>About</h2><p>Made by <a href="https://billyjhart.me/">Billy Hart</a> with Claude. The game sends nothing about you or your play to anyone.</p><p>Free and open source under the MIT License. <a href="https://github.com/billyjhart/billyjhart.github.io/tree/main/arrow-escape">See the code</a>.</p></section></div></div></div>
 </main>
+<canvas id="fx" aria-hidden="true"></canvas>
 <script src="levels.js"></script>
 <script src="quotes.js"></script>
 <script>
@@ -94,6 +101,7 @@ const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch{}};
 let col={};const colours=()=>{const s=getComputedStyle(document.body);for(const k of['bg','ink','dot','go','bad','wait']){g.fillStyle='#000';const p=document.createElement('i');p.style.color=`var(--${k})`;document.body.append(p);col[k]=getComputedStyle(p).color;p.remove()}};
 
 // ---- board ----
+let joy=null,wave=null;
 let buzz=false,waits=new Set();
 let L,lines,own,fly=[],bumps=[],st,lastHurt=-1e9,hintId=-1,peek=null,over=false;
 function parse(l){return l.lines.map(([x,y,m],id)=>{const c=[[x,y]];for(const d of m){x+=DX[d];y+=DY[d];c.push([x,y])}
@@ -103,7 +111,7 @@ const at=(x,y)=>y*L.w+x;
 function load(i,fresh){save.cur=i;L=LEVELS[i];lines=parse(L);const b=save.b[L.id];
   st=save.b[L.id]=b&&!fresh&&b.lives>0&&!(b.out.length>=lines.length)?b:{out:[],wait:[],lives:maxLives(i),miss:0,hints:0,won:b&&b.won};
   const out=new Set(st.out);own=new Map();for(const p of lines){p.out=out.has(p.id);if(!p.out)for(const[x,y]of p.c)own.set(at(x,y),p.id)}
-  waits=new Set((st.wait||[]).filter(i=>!out.has(i)));fly=[];bumps=[];hintId=-1;peek=null;over=false;$('nm').textContent='Level '+(i+1);$('end').classList.remove('on');$('levels').classList.remove('on');hud();fit(true);store();draw()}
+  waits=new Set((st.wait||[]).filter(i=>!out.has(i)));fly=[];bumps=[];hintId=-1;peek=null;over=false;$('nm').textContent='Level '+(i+1);$('end').classList.remove('on');$('party').classList.remove('on');$('levels').classList.remove('on');wave=null;joy=null;hud();fit(true);store();draw()}
 function hud(){$('lives').innerHTML=Array.from({length:maxLives(save.cur)},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<st.lives?'':'off'}"><path d="M12 21C5 15.500 2.500 12 2.500 8.300 2.500 5.400 4.700 3.500 7.200 3.500c2 0 3.700 1.100 4.800 3 1.100-1.900 2.800-3 4.800-3 2.500 0 4.700 1.900 4.700 4.800C21.500 12 19 15.500 12 21z"/></svg>`).join('');
   $('lives').setAttribute('aria-label',st.lives+' lives left');$('bar').firstChild.style.width=100*st.out.length/lines.length+'%'}
 const blocker=p=>{for(let i=0;i<p.ray.length;i++){const o=own.get(at(...p.ray[i]));if(o!==undefined)return{o,i}}return null};
@@ -116,7 +124,11 @@ function send(p){const now=performance.now(),D=p.n+p.ray.length+EXTRA,f={p,D,T:M
   // wait only as long as needed for lines already leaving to clear the cells ahead
   p.ray.forEach(([x,y],j)=>{for(const b of fly){const i=b.track.get(at(x,y));if(i!==undefined)f.t0=Math.max(f.t0,b.t0+when(b,i+1.2)-when(f,j+.3))}});
   for(const[x,y]of p.c)own.delete(at(x,y));p.out=true;st.out.push(p.id);fly.push(f);if(hintId===p.id)hintId=-1;bumps=bumps.filter(b=>b.p!==p);waits.delete(p.id);st.wait=[...waits];hud();store();
-  if(st.out.length===lines.length){over=true;st.won=Math.max(st.won||0,st.miss||st.hints?1:2);store();setTimeout(win,Math.max(...fly.map(b=>b.t0+b.T))-now+150,L)}
+  if(st.out.length===lines.length){over=true;
+    const c=save.cur/25|0,ids=LEVELS.slice(c*25,c*25+25).map(l=>l.id),least=a=>Math.min(...a.map(i=>save.b[i]?.won||0)),was=least(ids),all=LEVELS.map(l=>l.id),wasAll=least(all);
+    st.won=Math.max(st.won||0,st.miss||st.hints?1:2);save.run=st.miss||st.hints?0:(save.run||0)+1;const now2=least(ids);
+    // a chapter is celebrated when its last open level is cleared, and again when all 25 are perfect
+    joy={perfect:!st.miss&&!st.hints,at:p.c[p.n-1],chapter:now2>was?{c,level:now2,all:least(all)>wasAll}:null};store();setTimeout(win,Math.max(...fly.map(b=>b.t0+b.T))-now+150,L)}
   // anything waiting whose path just opened follows it out
   for(const i of[...waits])if(waits.has(i)&&!lines[i].out&&!blocker(lines[i]))send(lines[i]);draw()}
 function tap(p){if(over||bumps.some(b=>b.p===p))return;const b=blocker(p);
@@ -127,12 +139,40 @@ function tap(p){if(over||bumps.some(b=>b.p===p))return;const b=blocker(p);
   if(!again&&now-lastHurt>800){lastHurt=now;st.lives--;st.miss++;hud();store();
     if(!st.lives){over=true;setTimeout(lose,650,L)}}
   draw()}
-function win(l){if(l!==L)return;const c=save.cur,last=c===LEVELS.length-1,n=last?0:c+1,done=LEVELS.filter(l=>save.b[l.id]?.won).length;$('et').textContent=done===LEVELS.length&&last?'All 200 cleared':c%25===24?`${CHAP[c/25|0]} chapter done`:st.miss||st.hints?'Board cleared':'Perfect clear';
-  $('ep').textContent=`${lines.length} lines out. ${st.miss} ${st.miss===1?'miss':'misses'}, ${st.hints} ${st.hints===1?'hint':'hints'}.`;
-  $('go').textContent=last?'Back to level 1':'Play level '+(n+1);$('go').onclick=()=>load(n);$('alt').textContent='Replay';$('alt').onclick=()=>load(save.cur,true);const[t,a]=quote();$('qt').textContent=t;$('qt').className=t.length>75?'l':'';$('qa').textContent=a||'';$('end').classList.add('w','on')}
+function win(l){if(l!==L||!over)return;
+  if(joy.perfect&&!calm&&!wave){wave={x:joy.at[0],y:joy.at[1],t0:performance.now()};try{navigator.vibrate&&navigator.vibrate([20,50,20,50,45])}catch{}draw();setTimeout(win,780,l);return}
+  wave=null;joy.chapter?party(joy.chapter):cleared()}
+function cleared(){const c=save.cur,last=c===LEVELS.length-1,n=last?0:c+1,P=joy.perfect;
+  $('et').textContent=P?'Perfect!':'Board cleared';
+  $('ep').textContent=P?(save.run>1?`${save.run} perfect boards in a row`:`${lines.length} lines out, no misses, no hints`):`${lines.length} lines out. ${st.miss} ${st.miss===1?'miss':'misses'}, ${st.hints} ${st.hints===1?'hint':'hints'}.`;
+  $('go').textContent=last?'Back to level 1':'Play level '+(n+1);$('go').onclick=()=>load(n);$('alt').textContent='Replay';$('alt').onclick=()=>load(save.cur,true);
+  const[t,a]=quote();$('qt').textContent=t;$('qt').className=t.length>75?'l':'';$('qa').textContent=a||'';$('party').classList.remove('on');$('end').classList.toggle('p',P);$('end').classList.add('w','on');
+  if(P){burst(.08,1,-1.15,46,1.25);burst(.92,1,-1.99,46,1.25)}}
+function party({c,level,all}){const perfect=LEVELS.slice(c*25,c*25+25).filter(l=>save.b[l.id]?.won===2).length,N=LEVELS.reduce((s,l)=>s+l.lines.length,0).toLocaleString('en-US');
+  $('pt').textContent=all?(level===2?'All 200, all perfect!':'You cleared all 200!'):level===2?`Perfect ${CHAP[c]} chapter!`:`${CHAP[c]} chapter complete!`;
+  $('pp').textContent=all?`That is ${N} lines untangled, one tap at a time. Take a bow.`:level===2?'All 25 boards with no misses and no hints.':`All 25 boards cleared${perfect?`, ${perfect} of them perfect`:''}.`;
+  $('on').onclick=cleared;$('party').classList.add('on');sketch(LEVELS[c*25+12]);
+  const show=l=>{for(let k=0;k<(all?16:8);k++)setTimeout(()=>{if(l===L&&$('party').classList.contains('on'))burst(.15+Math.random()*.7,.12+Math.random()*.4,null,34,.62)},250+k*480)};show(L)}
+
+// ---- celebration: confetti made of little arrows, and the chapter's shape drawing itself ----
+const fx=$('fx'),fg=fx.getContext('2d'),PAL=()=>[col.go,col.wait,col.bad,'#f5b301',col.ink];let bits=[],fr=0,ft=0;
+function burst(x,y,dir,n,power){if(calm)return;const W=innerWidth,H=innerHeight,d=Math.min(2,devicePixelRatio||1),P=PAL();if(!bits.length){fx.width=W*d;fx.height=H*d;ft=performance.now()}
+  const v=Math.sqrt(H)*.046*power;for(let i=0;i<n;i++){const a=dir===null?Math.random()*6.283:dir+(Math.random()-.5)*.75,s=v*(.35+Math.random()*.75);bits.push({x:x*W,y:y*H,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:Math.random()*6.283,w:(Math.random()-.5)*.012,s:7+Math.random()*8,c:P[i%P.length],age:0,life:1500+Math.random()*1100})}
+  if(!fr)fr=requestAnimationFrame(rain)}
+function rain(t){const dt=Math.min(34,t-ft);ft=t;const d=fx.width/innerWidth;fg.setTransform(d,0,0,d,0,0);fg.clearRect(0,0,innerWidth,innerHeight);fg.lineCap='round';
+  bits=bits.filter(b=>(b.age+=dt)<b.life&&b.y<innerHeight+40);
+  for(const b of bits){const k=Math.exp(-dt/900);b.vx*=k;b.vy=b.vy*k+.00095*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.r+=b.w*dt;const s=b.s;
+    fg.save();fg.translate(b.x,b.y);fg.rotate(b.r);fg.globalAlpha=Math.min(1,(b.life-b.age)/400);fg.strokeStyle=fg.fillStyle=b.c;fg.lineWidth=s*.3;fg.beginPath();fg.moveTo(-s,0);fg.lineTo(s*.2,0);fg.stroke();fg.beginPath();fg.moveTo(s,0);fg.lineTo(s*.05,-s*.55);fg.lineTo(s*.05,s*.55);fg.fill();fg.restore()}
+  if(bits.length)fr=requestAnimationFrame(rain);else{fr=0;fg.clearRect(0,0,innerWidth,innerHeight)}}
+function sketch(l){const c=$('shape'),r=c.clientWidth,d=Math.min(3,devicePixelRatio||1),q=c.getContext('2d'),P=PAL(),ls=parse(l),k=r/(Math.max(l.w,l.h)+1),a=(r-l.w*k)/2,b=(r-l.h*k)/2,t0=performance.now(),mid=[l.w/2,l.h/2];c.width=c.height=r*d;
+  const far=Math.hypot(...mid);ls.forEach((p,i)=>{p.at=Math.hypot(p.c[0][0]-mid[0],p.c[0][1]-mid[1])/far*1100;p.ink=P[i%P.length]});
+  (function step(t){if(!$('party').classList.contains('on'))return;const u=calm?1e9:t-t0;q.setTransform(d,0,0,d,0,0);q.clearRect(0,0,r,r);q.lineCap=q.lineJoin='round';q.lineWidth=k*.3;
+    for(const p of ls){const f=Math.min(1,(u-p.at)/620);if(f<=0)continue;const e=(1-(1-f)**3)*(p.n-1),[hx,hy]=pt(p,e),X=x=>a+(x+.5)*k,Y=y=>b+(y+.5)*k;q.strokeStyle=q.fillStyle=p.ink;q.beginPath();q.moveTo(X(p.c[0][0]),Y(p.c[0][1]));for(let i=1;i<=e;i++)q.lineTo(X(p.c[i][0]),Y(p.c[i][1]));q.lineTo(X(hx),Y(hy));q.stroke();
+      if(f===1){const x=X(hx),y=Y(hy),s=k*.42,{dx,dy}=p;q.beginPath();q.moveTo(x+dx*s,y+dy*s);q.lineTo(x-dx*s*.5-dy*s*.9,y-dy*s*.5+dx*s*.9);q.lineTo(x-dx*s*.5+dy*s*.9,y-dy*s*.5-dx*s*.9);q.fill()}}
+    if(u<1800)requestAnimationFrame(step)})(t0)}
 // a shuffled deck, so no quote comes back until all have been seen
 function quote(){const Q=window.QUOTES;let d=(save.deck||[]).filter(i=>i<Q.length);if(!d.length){d=Q.map((_,i)=>i);for(let i=d.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}}const i=d.pop();save.deck=d;store();return Q[i]}
-function lose(l){if(l!==L)return;$('end').classList.remove('w');$('et').textContent='Out of lives';$('ep').textContent=`${lines.length-st.out.length} lines were left. You get the same board again.`;
+function lose(l){if(l!==L)return;$('end').classList.remove('w','p');save.run=0;store();$('et').textContent='Out of lives';$('ep').textContent=`${lines.length-st.out.length} lines were left. You get the same board again.`;
   $('go').textContent='Try again';$('go').onclick=()=>load(save.cur,true);$('alt').textContent='Other boards';$('alt').onclick=()=>{load(save.cur,true);menu()};$('end').classList.add('on')}
 
 // ---- view ----
@@ -162,6 +202,8 @@ function frame(t){raf=0;let again=false;
   g.setTransform(cv.d,0,0,cv.d,0,0);g.clearRect(0,0,vw,vh);g.lineCap=g.lineJoin='round';
   g.strokeStyle=col.dot;g.lineWidth=Math.max(1.5,z*.13);g.beginPath();
   for(const p of lines)if(p.out)for(const[x,y]of p.c){const a=X(x),b=Y(y);if(a>-9&&b>-9&&a<vw+9&&b<vh+9){g.moveTo(a,b);g.lineTo(a+.01,b)}}g.stroke();
+  if(wave){again=true;const R=Math.hypot(L.w,L.h),u=(t-wave.t0)/720,front=u*(R+5);g.strokeStyle=col.go;
+    for(const p of lines)for(const[x,y]of p.c){const s=1-Math.abs(Math.hypot(x-wave.x,y-wave.y)-front)/5;if(s<=0)continue;const a=X(x),b=Y(y);g.lineWidth=z*(.13+.5*s);g.beginPath();g.moveTo(a,b);g.lineTo(a+.01,b);g.stroke()}}
   bumps=bumps.filter(b=>t-b.t0<b.T+220);const busy=new Set(bumps.map(b=>b.p)),red=new Set(bumps.map(b=>b.q));
   for(const p of lines){if(p.out||busy.has(p))continue;const pk=peek&&peek.p===p,h=hintId===p.id;
     snake(p,0,red.has(p)?col.bad:pk||h?col.go:waits.has(p.id)?col.wait:col.ink,h?.2+.06*Math.sin(t/140):pk?.26:.2);if(h)again=true}
