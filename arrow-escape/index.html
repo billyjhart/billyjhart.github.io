@@ -10,6 +10,12 @@
 <meta property="og:image" content="https://billyjhart.me/arrow-escape/icons/icon-512.png">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101211" media="(prefers-color-scheme: dark)">
+<script>
+// set the chosen theme before anything is drawn, so the page never flashes the other one
+function setTheme(t){const r=document.documentElement;if(t==='light'||t==='dark')r.dataset.theme=t;else delete r.dataset.theme;
+  document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>m.content=(t==='light'||t==='dark'?t==='dark':i===1)?'#101211':'#ffffff')}
+try{setTheme(localStorage.getItem('arrow-escape-theme'))}catch{}
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -54,6 +60,8 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;touch-action:none;disp
 #q{display:none;margin:0;padding:clamp(28px,8vh,72px) 4px}#end.w #q{display:block}#qt{margin:0;font-weight:700;font-size:clamp(25px,7.6vw,38px);line-height:1.2;text-wrap:balance}#qt.l{font-size:clamp(21px,6vw,30px)}#qa{margin-top:18px;color:var(--mute);font-size:16px}#qa:empty{display:none}
 #hello,#get{background:var(--bg);z-index:5}#hello img{display:block;margin:0 auto 20px;border-radius:24px;border:1px solid var(--dot)}
 #how{text-align:left;font-size:17px}#how ol{margin:0;padding-left:24px}#how li{margin:0 0 12px}#how p{text-align:left;font-size:16px}
+#theme{border:0;margin:12px 0 0;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:4px;background:var(--soft);border-radius:22px;padding:4px}
+#theme label{position:relative;cursor:pointer}#theme input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}#theme span{display:grid;place-items:center;min-height:44px;border-radius:18px;font-weight:500;font-size:15px}#theme :checked+span{background:var(--ink);color:var(--bg);font-weight:700}#theme :focus-visible+span{outline:3px solid var(--go);outline-offset:2px}
 #more{padding:34px 0 40px}#more h2{font-size:20px;font-weight:800;margin:0 0 6px}#more section+section{margin-top:28px}#more .big{margin-top:2px}#more input{width:100%;height:48px;border:2px solid var(--dot);border-radius:12px;background:var(--bg);color:var(--ink);font:16px inherit;font-family:inherit;padding:0 12px;margin:0 0 10px;-webkit-user-select:text;user-select:text}#more label{display:block;font-weight:700;margin:18px 0 6px}#more .row{display:flex;gap:8px;flex-wrap:wrap}#msg{min-height:24px;margin:10px 0 0!important}
 .card .row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 #levels .in{width:100%;max-width:560px}#levels h1{font-size:32px;line-height:1.05;font-weight:800;margin:0 0 4px}#levels p{margin:0 0 16px;color:var(--mute)}
@@ -77,7 +85,8 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;touch-action:none;disp
 <div class="ov" id="get"><div class="card"><h1>Install the game</h1><div id="how"></div><div class="row"><button class="big" id="got">Done</button></div></div></div>
 <div class="ov" id="party"><div class="card"><canvas id="shape" aria-hidden="true"></canvas><h1 id="pt"></h1><p id="pp"></p><div class="row"><button class="big" id="on">Keep going</button></div></div></div>
 <div class="ov" id="end"><div class="card"><h1 id="et"></h1><p id="ep"></p><figure id="q"><blockquote id="qt"></blockquote><figcaption id="qa"></figcaption></figure><div class="row"><button class="big" id="go"></button><button class="sub" id="alt"></button></div></div></div>
-<div class="ov" id="levels"><div class="in"><h1>Billy's Arrow Escape</h1><p id="tot"></p><div class="row top"><button class="sub" id="restart">Restart level</button><button class="sub" id="close">Back to level</button></div><div id="grid"></div>
+<div class="ov" id="levels"><div class="in"><h1>Billy's Arrow Escape</h1><p id="tot"></p><div class="row top"><button class="sub" id="restart">Restart level</button><button class="sub" id="close">Back to level</button></div>
+<fieldset id="theme" aria-label="Theme"><label><input type="radio" name="th" value="auto" id="th-auto" checked><span>Match device</span></label><label><input type="radio" name="th" value="light" id="th-light"><span>Light</span></label><label><input type="radio" name="th" value="dark" id="th-dark"><span>Dark</span></label></fieldset><div id="grid"></div>
 <div id="more"><section id="gets"><h2>Install the game</h2><p>Keep it on your phone or computer and play with no connection.</p><button class="big" data-install>Show me how</button></section>
 <section><h2>Move your progress</h2><p>Your progress lives only on this device. To carry your cleared levels to another one, copy this code there.</p><div class="row"><button class="big" id="copy">Copy my code</button></div><label for="code">Have a code? Paste it here</label><input id="code" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button class="big" id="use">Add those levels</button></div><p id="msg" role="status"></p></section>
 <section><h2>About</h2><p>Made by <a href="https://billyjhart.me/">Billy Hart</a> with Claude. The game sends nothing about you or your play to anyone.</p><p>Free and open source under the MIT License. <a href="https://github.com/billyjhart/billyjhart.github.io/tree/main/arrow-escape">See the code</a>.</p></section></div></div></div>
@@ -272,6 +281,8 @@ function fromCode(s){s=s.replace(/\s/g,'');if(!s.startsWith('AE1-'))return null;
 $('copy').onclick=async()=>{const c=toCode();try{await navigator.clipboard.writeText(c);$('msg').textContent='Copied. Paste it into the game on your other device.'}catch{$('code').value=c;$('code').select();$('msg').textContent='Your code is in the box above. Copy it from there.'}};
 $('use').onclick=()=>{const w=fromCode($('code').value);if(!w){$('msg').textContent='That code is not complete. Copy it again and paste the whole thing.';return}let n=0;w.forEach((v,i)=>{if(!v)return;const k='L'+(i+1),b=save.b[k]||(save.b[k]={out:[],wait:[],lives:maxLives(i),miss:0,hints:0});if(!b.won)n++;b.won=Math.max(b.won||0,v)});$('code').value='';
   if(!lines.some(p=>p.out)){const next=LEVELS.findIndex(l=>!save.b[l.id]?.won);if(next>=0)load(next)}store();menu();$('msg').textContent=n?`Added ${n} cleared ${n===1?'level':'levels'}.`:'You already had all of those.'};
+let theme='auto';try{theme=localStorage.getItem('arrow-escape-theme')||'auto'}catch{}
+document.querySelectorAll('#theme input').forEach(r=>{r.checked=r.value===theme;r.onchange=()=>{setTheme(r.value);try{localStorage.setItem('arrow-escape-theme',r.value)}catch{}}});
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(installed)navigator.storage?.persist?.().catch(()=>{});
 $('pick').onclick=()=>$('levels').classList.contains('on')?$('levels').classList.remove('on'):menu();$('close').onclick=()=>$('levels').classList.remove('on');$('restart').onclick=()=>load(save.cur,true);
