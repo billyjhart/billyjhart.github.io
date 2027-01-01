@@ -2,7 +2,7 @@
 // When any file in this folder changes, raise the number in CACHE: players get the
 // complete new version the next time they open the game online. Progress is kept
 // separately and is never touched here.
-const CACHE = 'arrow-escape-v4';
+const CACHE = 'arrow-escape-v5';
 const FILES = ['./', 'levels.js', 'quotes.js', 'fonts/figtree.woff2', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE)
   .then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' }))))

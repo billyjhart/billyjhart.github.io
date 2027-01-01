@@ -54,14 +54,19 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;touch-action:none;disp
 #end{background:var(--bg)}#end .card{max-width:440px;width:100%}#end.w h1{font-size:19px;color:var(--go);margin:0}#end.w p{font-size:15px;margin:2px 0 0}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 #party{background:var(--bg);z-index:3}#party .card{max-width:440px;width:100%}#shape{display:block;width:min(74vw,42vh,320px);height:min(74vw,42vh,320px);margin:0 auto 22px}#party h1{font-size:clamp(32px,10vw,46px);animation:pop .6s cubic-bezier(.2,1.7,.4,1) both}
-#end.p h1{font-size:clamp(40px,13vw,58px);line-height:1;animation:pop .6s cubic-bezier(.2,1.7,.4,1) both}#end.p #q{padding:clamp(18px,6vh,56px) 4px}
+#end.p h1{font-size:clamp(40px,13vw,58px);line-height:1;animation:pop .6s cubic-bezier(.2,1.7,.4,1) both}#end.p #q{padding-block:clamp(12px,4vh,44px)}
+@media(max-height:620px){#end{padding-block:10px}#end.p h1{font-size:34px}#qt{font-size:22px}#qt.l{font-size:19px}#qa{margin-top:8px;font-size:15px}#score{padding:10px 14px;margin-bottom:12px}#end.w #score{gap:6px}}
 @media(max-height:560px){#shape{width:30vh;height:30vh;margin-bottom:12px}#party h1{font-size:30px}}
 @keyframes pop{from{transform:scale(.3);opacity:0}}
-#q{display:none;margin:0;padding:clamp(28px,8vh,72px) 4px}#end.w #q{display:block}#qt{margin:0;font-weight:700;font-size:clamp(25px,7.6vw,38px);line-height:1.2;text-wrap:balance}#qt.l{font-size:clamp(21px,6vw,30px)}#qa{margin-top:18px;color:var(--mute);font-size:16px}#qa:empty{display:none}
+#score{display:none;text-align:left;background:var(--soft);border-radius:18px;padding:14px 16px;margin:0 0 20px;font-size:15px}#end.w #score{display:grid;gap:9px}#score>div{display:flex;justify-content:space-between;align-items:center;gap:10px}#score b{font-size:16px}#sl{font-weight:700}#sd{color:var(--mute)}
+#pips{display:grid!important;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px!important}#pips i{height:12px;border-radius:3px;background:var(--dot)}#pips .c{background:color-mix(in srgb,var(--go) 45%,var(--dot))}#pips .p{background:var(--go)}#pips .now{animation:pip .7s .35s cubic-bezier(.2,1.8,.4,1) both}@keyframes pip{from{transform:scaleY(0)}}
+#chs{display:flex;gap:4px}#chs i{width:11px;height:11px;border-radius:50%;background:var(--dot)}#chs .p{background:var(--go)}
+#q{display:none;margin:0;padding:clamp(28px,8vh,72px) 4px}#end.w #q{display:block;padding-block:clamp(16px,5vh,52px)}#qt{margin:0;font-weight:700;font-size:clamp(25px,7.6vw,38px);line-height:1.2;text-wrap:balance}#qt.l{font-size:clamp(21px,6vw,30px)}#qa{margin-top:18px;color:var(--mute);font-size:16px}#qa:empty{display:none}
 #hello,#get{background:var(--bg);z-index:5}#hello img{display:block;margin:0 auto 20px;border-radius:24px;border:1px solid var(--dot)}
 #how{text-align:left;font-size:17px}#how ol{margin:0;padding-left:24px}#how li{margin:0 0 12px}#how p{text-align:left;font-size:16px}
-#theme{border:0;margin:12px 0 0;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:4px;background:var(--soft);border-radius:22px;padding:4px}
-#theme label{position:relative;cursor:pointer}#theme input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}#theme span{display:grid;place-items:center;min-height:44px;border-radius:18px;font-weight:500;font-size:15px}#theme :checked+span{background:var(--ink);color:var(--bg);font-weight:700}#theme :focus-visible+span{outline:3px solid var(--go);outline-offset:2px}
+.seg+.seg{margin-top:8px}#lines{grid-template-columns:1fr 1fr!important}
+.seg{border:0;margin:12px 0 0;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:4px;background:var(--soft);border-radius:22px;padding:4px}
+.seg label{position:relative;cursor:pointer}.seg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.seg span{display:grid;place-items:center;min-height:44px;border-radius:18px;font-weight:500;font-size:15px}.seg :checked+span{background:var(--ink);color:var(--bg);font-weight:700}.seg :focus-visible+span{outline:3px solid var(--go);outline-offset:2px}
 #more{padding:34px 0 40px}#more h2{font-size:20px;font-weight:800;margin:0 0 6px}#more section+section{margin-top:28px}#more .big{margin-top:2px}#more input{width:100%;height:48px;border:2px solid var(--dot);border-radius:12px;background:var(--bg);color:var(--ink);font:16px inherit;font-family:inherit;padding:0 12px;margin:0 0 10px;-webkit-user-select:text;user-select:text}#more label{display:block;font-weight:700;margin:18px 0 6px}#more .row{display:flex;gap:8px;flex-wrap:wrap}#msg{min-height:24px;margin:10px 0 0!important}
 .card .row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 #levels .in{width:100%;max-width:560px}#levels h1{font-size:32px;line-height:1.05;font-weight:800;margin:0 0 4px}#levels p{margin:0 0 16px;color:var(--mute)}
@@ -84,9 +89,10 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;touch-action:none;disp
 <div class="ov" id="hello"><div class="card"><img src="icons/icon-192.png" width="104" height="104" alt=""><h1>Billy's Arrow Escape</h1><p>200 puzzles. Send every arrow off the board, in the right order. Free, works offline, no ads and no tracking.</p><div class="row"><button class="big" data-install>Install the game</button><button class="sub" id="here">Play it here</button></div></div></div>
 <div class="ov" id="get"><div class="card"><h1>Install the game</h1><div id="how"></div><div class="row"><button class="big" id="got">Done</button></div></div></div>
 <div class="ov" id="party"><div class="card"><canvas id="shape" aria-hidden="true"></canvas><h1 id="pt"></h1><p id="pp"></p><div class="row"><button class="big" id="on">Keep going</button></div></div></div>
-<div class="ov" id="end"><div class="card"><h1 id="et"></h1><p id="ep"></p><figure id="q"><blockquote id="qt"></blockquote><figcaption id="qa"></figcaption></figure><div class="row"><button class="big" id="go"></button><button class="sub" id="alt"></button></div></div></div>
+<div class="ov" id="end"><div class="card"><h1 id="et"></h1><p id="ep"></p><figure id="q"><blockquote id="qt"></blockquote><figcaption id="qa"></figcaption></figure><div id="score"><div><b id="sc"></b><span id="sl"></span></div><div id="pips" aria-hidden="true"></div><div><span id="sd"></span><span id="chs" aria-hidden="true"></span></div></div><div class="row"><button class="big" id="go"></button><button class="sub" id="alt"></button></div></div></div>
 <div class="ov" id="levels"><div class="in"><h1>Billy's Arrow Escape</h1><p id="tot"></p><div class="row top"><button class="sub" id="restart">Restart level</button><button class="sub" id="close">Back to level</button></div>
-<fieldset id="theme" aria-label="Theme"><label><input type="radio" name="th" value="auto" id="th-auto" checked><span>Match device</span></label><label><input type="radio" name="th" value="light" id="th-light"><span>Light</span></label><label><input type="radio" name="th" value="dark" id="th-dark"><span>Dark</span></label></fieldset><div id="grid"></div>
+<fieldset id="theme" class="seg" aria-label="Theme"><label><input type="radio" name="th" value="auto" id="th-auto" checked><span>Match device</span></label><label><input type="radio" name="th" value="light" id="th-light"><span>Light</span></label><label><input type="radio" name="th" value="dark" id="th-dark"><span>Dark</span></label></fieldset>
+<fieldset id="lines" class="seg" aria-label="Line style"><label><input type="radio" name="ln" value="color" id="ln-color"><span>Color lines</span></label><label><input type="radio" name="ln" value="classic" id="ln-classic"><span>Classic lines</span></label></fieldset><div id="grid"></div>
 <div id="more"><section id="gets"><h2>Install the game</h2><p>Keep it on your phone or computer and play with no connection.</p><button class="big" data-install>Show me how</button></section>
 <section><h2>Move your progress</h2><p>Your progress lives only on this device. To carry your cleared levels to another one, copy this code there.</p><div class="row"><button class="big" id="copy">Copy my code</button></div><label for="code">Have a code? Paste it here</label><input id="code" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button class="big" id="use">Add those levels</button></div><p id="msg" role="status"></p></section>
 <section><h2>About</h2><p>Made by <a href="https://billyjhart.me/">Billy Hart</a> with Claude. The game sends nothing about you or your play to anyone.</p><p>Free and open source under the MIT License. <a href="https://github.com/billyjhart/billyjhart.github.io/tree/main/arrow-escape">See the code</a>.</p></section></div></div></div>
@@ -107,7 +113,16 @@ if(save.v===200){save.v=201;for(const k in save.b)if(k[0]==='L'&&+k.slice(1)>25)
 // chapters 7 and 8 went from three lives to five: boards already started get the extra two
 if(save.v===201){save.v=202;for(const k in save.b)if(k[0]==='L'&&+k.slice(1)>150&&save.b[k].lives>0)save.b[k].lives+=2}}
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch{}};
-let col={};const colours=()=>{const s=getComputedStyle(document.body);for(const k of['bg','ink','dot','go','bad','wait']){g.fillStyle='#000';const p=document.createElement('i');p.style.color=`var(--${k})`;document.body.append(p);col[k]=getComputedStyle(p).color;p.remove()}};
+// line colors, light theme then dark. Each chapter uses five of the seven. Red is left out: it means blocked.
+const HUES=[['#2f8a2c','#63b73c'],['#b8296b','#e35a9c'],['#2b6fd6','#609df2'],['#a06d00','#f5c542'],['#7440c9','#a67ff5'],['#c04f0a','#f08c3f'],['#0a827e','#38c4ba']],
+ SETS=[[0,1,2,3,4],[1,3,4,6,2],[0,2,5,3,1],[6,1,3,4,5],[2,3,4,1,0],[5,6,1,0,4],[4,2,6,1,3],[1,5,2,0,3]];
+let color=true;try{color=localStorage.getItem('arrow-escape-lines')!=='classic'}catch{}
+const hues=i=>{const d=getComputedStyle(document.body).colorScheme==='dark'||(getComputedStyle(document.body).colorScheme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches);return SETS[i/25|0].map(k=>HUES[k][d?1:0])};
+// neighbours get different colors where possible, so each line is easy to follow
+function paint(){const where=new Map();for(const p of lines)for(const[x,y]of p.c)where.set(at(x,y),p);let s=save.cur*7919+1;const r=()=>(s=s*16807%2147483647)/2147483647,Z=Array.from({length:7},()=>[r()*L.w,r()*L.h,r()*5|0]);
+  for(const p of lines){const n=[0,0,0,0,0],m=p.c[p.n>>1];for(const[x,y]of p.c)for(const[a,b]of[[x+1,y],[x-1,y],[x,y+1],[x,y-1]]){if(a<0||a>=L.w)continue;const o=where.get(at(a,b));if(o&&o!==p&&o.hue!==undefined)n[o.hue]++}
+    let z=0,d=1e9;for(const q of Z){const e=(q[0]-m[0])**2+(q[1]-m[1])**2;if(e<d){d=e;z=q[2]}}n[z]-=2.5;p.hue=n.indexOf(Math.min(...n))}}
+let col={};const colours=()=>{col.hue=hues(save.cur);const s=getComputedStyle(document.body);for(const k of['bg','ink','dot','go','bad','wait']){g.fillStyle='#000';const p=document.createElement('i');p.style.color=`var(--${k})`;document.body.append(p);col[k]=getComputedStyle(p).color;p.remove()}};
 
 // ---- board ----
 let joy=null,wave=null;
@@ -118,9 +133,9 @@ function parse(l){return l.lines.map(([x,y,m],id)=>{const c=[[x,y]];for(const d 
   return{id,c,dx,dy,ray,n:c.length}})}
 const at=(x,y)=>y*L.w+x;
 function load(i,fresh){save.cur=i;L=LEVELS[i];lines=parse(L);const b=save.b[L.id];
-  st=save.b[L.id]=b&&!fresh&&b.lives>0&&!(b.out.length>=lines.length)?b:{out:[],wait:[],lives:maxLives(i),miss:0,hints:0,won:b&&b.won};
+  st=save.b[L.id]=b&&!fresh&&b.lives>0&&!(b.out.length>=lines.length)?b:{out:[],wait:[],lives:maxLives(i),miss:0,hints:0,v:L.v||1,won:b&&b.won};
   const out=new Set(st.out);own=new Map();for(const p of lines){p.out=out.has(p.id);if(!p.out)for(const[x,y]of p.c)own.set(at(x,y),p.id)}
-  waits=new Set((st.wait||[]).filter(i=>!out.has(i)));fly=[];bumps=[];hintId=-1;peek=null;over=false;$('nm').textContent='Level '+(i+1);$('end').classList.remove('on');$('party').classList.remove('on');$('levels').classList.remove('on');wave=null;joy=null;hud();fit(true);store();draw()}
+  waits=new Set((st.wait||[]).filter(i=>!out.has(i)));fly=[];bumps=[];hintId=-1;peek=null;over=false;$('nm').textContent='Level '+(i+1);$('end').classList.remove('on');$('party').classList.remove('on');$('levels').classList.remove('on');wave=null;joy=null;col.hue=hues(i);paint();hud();fit(true);store();draw()}
 function hud(){$('lives').innerHTML=Array.from({length:maxLives(save.cur)},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<st.lives?'':'off'}"><path d="M12 21C5 15.500 2.500 12 2.500 8.300 2.500 5.400 4.700 3.500 7.200 3.500c2 0 3.700 1.100 4.800 3 1.100-1.900 2.800-3 4.800-3 2.500 0 4.700 1.900 4.700 4.800C21.500 12 19 15.500 12 21z"/></svg>`).join('');
   $('lives').setAttribute('aria-label',st.lives+' lives left');$('bar').firstChild.style.width=100*st.out.length/lines.length+'%'}
 const blocker=p=>{for(let i=0;i<p.ray.length;i++){const o=own.get(at(...p.ray[i]));if(o!==undefined)return{o,i}}return null};
@@ -155,6 +170,9 @@ function cleared(){const c=save.cur,last=c===LEVELS.length-1,n=last?0:c+1,P=joy.
   $('et').textContent=P?'Perfect!':'Board cleared';
   $('ep').textContent=P?(save.run>1?`${save.run} perfect boards in a row`:`${lines.length} lines out, no misses, no hints`):`${lines.length} lines out. ${st.miss} ${st.miss===1?'miss':'misses'}, ${st.hints} ${st.hints===1?'hint':'hints'}.`;
   $('go').textContent=last?'Back to level 1':'Play level '+(n+1);$('go').onclick=()=>load(n);$('alt').textContent='Replay';$('alt').onclick=()=>load(save.cur,true);
+  const won=i=>save.b[LEVELS[i].id]?.won||0,ch=c/25|0,left=Array.from({length:25},(_,k)=>k).filter(k=>!won(ch*25+k)).length,full=CHAP.map((_,k)=>LEVELS.slice(k*25,k*25+25).every((_,j)=>won(k*25+j))),nf=full.filter(Boolean).length;
+  $('sc').textContent=`Chapter ${ch+1}: ${CHAP[ch]}`;$('sl').textContent=left?`${left} ${left===1?'puzzle':'puzzles'} left`:'All 25 cleared';$('sd').textContent=`${nf} of ${CHAP.length} chapters completed`;
+  $('pips').innerHTML=Array.from({length:25},(_,k)=>`<i class="${['','c','p'][won(ch*25+k)]}${k===c%25?' now':''}"></i>`).join('');$('chs').innerHTML=full.map(f=>`<i class="${f?'p':''}"></i>`).join('');
   const[t,a]=quote();$('qt').textContent=t;$('qt').className=t.length>75?'l':'';$('qa').textContent=a||'';$('party').classList.remove('on');$('end').classList.toggle('p',P);$('end').classList.add('w','on');
   if(P){burst(.08,1,-1.15,46,1.25);burst(.92,1,-1.99,46,1.25)}}
 function party({c,level,all}){const perfect=LEVELS.slice(c*25,c*25+25).filter(l=>save.b[l.id]?.won===2).length,N=LEVELS.reduce((s,l)=>s+l.lines.length,0).toLocaleString('en-US');
@@ -164,7 +182,7 @@ function party({c,level,all}){const perfect=LEVELS.slice(c*25,c*25+25).filter(l=
   const show=l=>{for(let k=0;k<(all?16:8);k++)setTimeout(()=>{if(l===L&&$('party').classList.contains('on'))burst(.15+Math.random()*.7,.12+Math.random()*.4,null,34,.62)},250+k*480)};show(L)}
 
 // ---- celebration: confetti made of little arrows, and the chapter's shape drawing itself ----
-const fx=$('fx'),fg=fx.getContext('2d'),PAL=()=>[col.go,col.wait,col.bad,'#f5b301',col.ink];let bits=[],fr=0,ft=0;
+const fx=$('fx'),fg=fx.getContext('2d'),PAL=()=>color?[...col.hue,col.ink]:[col.go,col.wait,col.bad,'#f5b301',col.ink];let bits=[],fr=0,ft=0;
 function burst(x,y,dir,n,power){if(calm)return;const W=innerWidth,H=innerHeight,d=Math.min(2,devicePixelRatio||1),P=PAL();if(!bits.length){fx.width=W*d;fx.height=H*d;ft=performance.now()}
   const v=Math.sqrt(H)*.046*power;for(let i=0;i<n;i++){const a=dir===null?Math.random()*6.283:dir+(Math.random()-.5)*.75,s=v*(.35+Math.random()*.75);bits.push({x:x*W,y:y*H,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:Math.random()*6.283,w:(Math.random()-.5)*.012,s:7+Math.random()*8,c:P[i%P.length],age:0,life:1500+Math.random()*1100})}
   if(!fr)fr=requestAnimationFrame(rain)}
@@ -173,7 +191,7 @@ function rain(t){const dt=Math.min(34,t-ft);ft=t;const d=fx.width/innerWidth;fg.
   for(const b of bits){const k=Math.exp(-dt/900);b.vx*=k;b.vy=b.vy*k+.00095*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.r+=b.w*dt;const s=b.s;
     fg.save();fg.translate(b.x,b.y);fg.rotate(b.r);fg.globalAlpha=Math.min(1,(b.life-b.age)/400);fg.strokeStyle=fg.fillStyle=b.c;fg.lineWidth=s*.3;fg.beginPath();fg.moveTo(-s,0);fg.lineTo(s*.2,0);fg.stroke();fg.beginPath();fg.moveTo(s,0);fg.lineTo(s*.05,-s*.55);fg.lineTo(s*.05,s*.55);fg.fill();fg.restore()}
   if(bits.length)fr=requestAnimationFrame(rain);else{fr=0;fg.clearRect(0,0,innerWidth,innerHeight)}}
-function sketch(l){const c=$('shape'),r=c.clientWidth,d=Math.min(3,devicePixelRatio||1),q=c.getContext('2d'),P=PAL(),ls=parse(l),k=r/(Math.max(l.w,l.h)+1),a=(r-l.w*k)/2,b=(r-l.h*k)/2,t0=performance.now(),mid=[l.w/2,l.h/2];c.width=c.height=r*d;
+function sketch(l){const c=$('shape'),r=c.clientWidth,d=Math.min(3,devicePixelRatio||1),q=c.getContext('2d'),P=color?hues(LEVELS.indexOf(l)):PAL(),ls=parse(l),k=r/(Math.max(l.w,l.h)+1),a=(r-l.w*k)/2,b=(r-l.h*k)/2,t0=performance.now(),mid=[l.w/2,l.h/2];c.width=c.height=r*d;
   const far=Math.hypot(...mid);ls.forEach((p,i)=>{p.at=Math.hypot(p.c[0][0]-mid[0],p.c[0][1]-mid[1])/far*1100;p.ink=P[i%P.length]});
   (function step(t){if(!$('party').classList.contains('on'))return;const u=calm?1e9:t-t0;q.setTransform(d,0,0,d,0,0);q.clearRect(0,0,r,r);q.lineCap=q.lineJoin='round';q.lineWidth=k*.3;
     for(const p of ls){const f=Math.min(1,(u-p.at)/620);if(f<=0)continue;const e=(1-(1-f)**3)*(p.n-1),[hx,hy]=pt(p,e),X=x=>a+(x+.5)*k,Y=y=>b+(y+.5)*k;q.strokeStyle=q.fillStyle=p.ink;q.beginPath();q.moveTo(X(p.c[0][0]),Y(p.c[0][1]));for(let i=1;i<=e;i++)q.lineTo(X(p.c[i][0]),Y(p.c[i][1]));q.lineTo(X(hx),Y(hy));q.stroke();
@@ -202,7 +220,9 @@ function pt(p,s){const n=p.n-1;if(s>=n){const h=p.c[n];return[h[0]+p.dx*(s-n),h[
   const i=Math.max(0,Math.floor(s)),a=p.c[i],b=p.c[i+1];return[a[0]+(b[0]-a[0])*(s-i),a[1]+(b[1]-a[1])*(s-i)]}
 function snake(p,s,c,w=.2){const e=s+p.n-1,a=pt(p,s),h=pt(p,e),k=pt(p,Math.max(s,e-.12));let dx=h[0]-k[0],dy=h[1]-k[1];const m=Math.hypot(dx,dy)||1;dx/=m;dy/=m;
   g.strokeStyle=g.fillStyle=c;g.lineWidth=Math.max(1.4,z*w);g.beginPath();g.moveTo(X(a[0]),Y(a[1]));
-  for(let i=Math.floor(s)+1;i<e&&i<p.n;i++)g.lineTo(X(p.c[i][0]),Y(p.c[i][1]));
+  // soft corners, tightened where the moving head or tail is close to the bend
+  let px=a[0],py=a[1];for(let i=Math.floor(s)+1;i<e&&i<p.n;i++){const[x,y]=p.c[i],nx=i+1<e&&i+1<p.n?p.c[i+1]:h,r=Math.min(.34,Math.abs(x-px)+Math.abs(y-py),Math.abs(nx[0]-x)+Math.abs(nx[1]-y))*z;
+    if(r>1.2&&(nx[0]-x)*(y-py)!==(nx[1]-y)*(x-px))g.arcTo(X(x),Y(y),X(nx[0]),Y(nx[1]),r);else g.lineTo(X(x),Y(y));px=x;py=y}
   g.lineTo(X(h[0]),Y(h[1]));g.stroke();
   const hx=X(h[0]),hy=Y(h[1]),q=z*Math.max(.3,w*1.45);g.beginPath();g.moveTo(hx+dx*q*1.35,hy+dy*q*1.35);g.lineTo(hx-dx*q*.55-dy*q,hy-dy*q*.55+dx*q);g.lineTo(hx-dx*q*.55+dy*q,hy-dy*q*.55-dx*q);g.closePath();g.fill()}
 function frame(t){raf=0;let again=false;
@@ -215,10 +235,10 @@ function frame(t){raf=0;let again=false;
     for(const p of lines)for(const[x,y]of p.c){const s=1-Math.abs(Math.hypot(x-wave.x,y-wave.y)-front)/5;if(s<=0)continue;const a=X(x),b=Y(y);g.lineWidth=z*(.13+.5*s);g.beginPath();g.moveTo(a,b);g.lineTo(a+.01,b);g.stroke()}}
   bumps=bumps.filter(b=>t-b.t0<b.T+220);const busy=new Set(bumps.map(b=>b.p)),red=new Set(bumps.map(b=>b.q));
   for(const p of lines){if(p.out||busy.has(p))continue;const pk=peek&&peek.p===p,h=hintId===p.id;
-    snake(p,0,red.has(p)?col.bad:pk||h?col.go:waits.has(p.id)?col.wait:col.ink,h?.2+.06*Math.sin(t/140):pk?.26:.2);if(h)again=true}
-  if(peek){const p=peek.p,h=p.c[p.n-1],k=p.ray.length+1;g.setLineDash([z*.12,z*.42]);g.strokeStyle=col.go;g.lineWidth=Math.max(2,z*.16);g.beginPath();g.moveTo(X(h[0]+p.dx*.9),Y(h[1]+p.dy*.9));g.lineTo(X(h[0]+p.dx*k),Y(h[1]+p.dy*k));g.stroke();g.setLineDash([])}
-  for(const b of bumps){again=true;const u=Math.min(1,(t-b.t0)/b.T);snake(b.p,Math.max(0,b.d*Math.sin(Math.PI*Math.pow(u,.8))),col.bad)}
-  fly=fly.filter(f=>t<f.t0+f.T);for(const f of fly){again=true;const u=(t-f.t0)/f.T;g.globalAlpha=u>.8?(1-u)*5:1;snake(f.p,pos(f,t),col.go);g.globalAlpha=1}
+    snake(p,0,red.has(p)?col.bad:color?(waits.has(p.id)?col.ink:col.hue[p.hue]):pk||h?col.go:waits.has(p.id)?col.wait:col.ink,(color?.25:.2)+(h?(color?.09:.06)*(color?1+Math.sin(t/140):Math.sin(t/140)):pk?.08:0));if(h)again=true}
+  if(peek){const p=peek.p,h=p.c[p.n-1],k=p.ray.length+1;g.setLineDash([z*.12,z*.42]);g.strokeStyle=color?col.ink:col.go;g.lineWidth=Math.max(2,z*.16);g.beginPath();g.moveTo(X(h[0]+p.dx*.9),Y(h[1]+p.dy*.9));g.lineTo(X(h[0]+p.dx*k),Y(h[1]+p.dy*k));g.stroke();g.setLineDash([])}
+  for(const b of bumps){again=true;const u=Math.min(1,(t-b.t0)/b.T);snake(b.p,Math.max(0,b.d*Math.sin(Math.PI*Math.pow(u,.8))),col.bad,color?.25:.2)}
+  fly=fly.filter(f=>t<f.t0+f.T);for(const f of fly){again=true;const u=(t-f.t0)/f.T;g.globalAlpha=u>.8?(1-u)*5:1;snake(f.p,pos(f,t),color?col.hue[f.p.hue]:col.go,color?.25:.2);g.globalAlpha=1}
   if(again)draw()}
 
 // ---- touch ----
@@ -281,13 +301,16 @@ function fromCode(s){s=s.replace(/\s/g,'');if(!s.startsWith('AE1-'))return null;
 $('copy').onclick=async()=>{const c=toCode();try{await navigator.clipboard.writeText(c);$('msg').textContent='Copied. Paste it into the game on your other device.'}catch{$('code').value=c;$('code').select();$('msg').textContent='Your code is in the box above. Copy it from there.'}};
 $('use').onclick=()=>{const w=fromCode($('code').value);if(!w){$('msg').textContent='That code is not complete. Copy it again and paste the whole thing.';return}let n=0;w.forEach((v,i)=>{if(!v)return;const k='L'+(i+1),b=save.b[k]||(save.b[k]={out:[],wait:[],lives:maxLives(i),miss:0,hints:0});if(!b.won)n++;b.won=Math.max(b.won||0,v)});$('code').value='';
   if(!lines.some(p=>p.out)){const next=LEVELS.findIndex(l=>!save.b[l.id]?.won);if(next>=0)load(next)}store();menu();$('msg').textContent=n?`Added ${n} cleared ${n===1?'level':'levels'}.`:'You already had all of those.'};
+document.querySelectorAll('#lines input').forEach(r=>{r.checked=(r.value==='color')===color;r.onchange=()=>{color=r.value==='color';try{localStorage.setItem('arrow-escape-lines',r.value)}catch{}draw()}});
 let theme='auto';try{theme=localStorage.getItem('arrow-escape-theme')||'auto'}catch{}
 document.querySelectorAll('#theme input').forEach(r=>{r.checked=r.value===theme;r.onchange=()=>{setTheme(r.value);try{localStorage.setItem('arrow-escape-theme',r.value)}catch{}}});
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(installed)navigator.storage?.persist?.().catch(()=>{});
 $('pick').onclick=()=>$('levels').classList.contains('on')?$('levels').classList.remove('on'):menu();$('close').onclick=()=>$('levels').classList.remove('on');$('restart').onclick=()=>load(save.cur,true);
-function start(){migrate();colours();resize();load(Math.min(save.cur|0,LEVELS.length-1));new ResizeObserver(resize).observe(cv.parentNode);
-  if(!Object.values(save.b).some(b=>b.out.length||b.won)){$('tip').textContent='Tap a line to send it out. Hold to see its path. A blocked line turns blue and leaves when it can.';$('tip').classList.remove('no');if(!installed&&!save.met)$('hello').classList.add('on')}}
+// a board that was redrawn keeps its cleared mark, but a half-played old one starts over
+function redrawn(){LEVELS.forEach((l,i)=>{const b=save.b[l.id];if(b&&(b.v||1)!==(l.v||1))Object.assign(b,{out:[],wait:[],lives:maxLives(i),miss:0,hints:0,v:l.v||1})})}
+function start(){migrate();redrawn();colours();resize();load(Math.min(save.cur|0,LEVELS.length-1));new ResizeObserver(resize).observe(cv.parentNode);
+  if(!Object.values(save.b).some(b=>b.out.length||b.won)){$('tip').textContent='Tap a line to send it out. Hold to see its path. A blocked line changes color and leaves when it can.';$('tip').classList.remove('no');if(!installed&&!save.met)$('hello').classList.add('on')}}
 const re=()=>{colours();thumbs();draw()};matchMedia('(prefers-color-scheme:dark)').addEventListener('change',re);new MutationObserver(re).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 start();
 }
