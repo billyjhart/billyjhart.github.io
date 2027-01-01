@@ -19,7 +19,7 @@ try{setTheme(localStorage.getItem('arrow-escape-theme'))}catch{}
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<meta name="apple-mobile-web-app-title" content="Arrow Escape">
+<meta name="apple-mobile-web-app-title" content="Billy's Arrow Escape">
 <style>
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#101211);--ink:light-dark(#0b0b0b,#f1f3f1);--dot:light-dark(#d9dcda,#343937);--go:light-dark(#16a34a,#5fdd8b);--bad:light-dark(#dc2f2f,#ff6b6b);--wait:light-dark(#2563eb,#7aa7ff);--soft:light-dark(#f0f2f1,#1f2321);--mute:light-dark(#5d6461,#a3aaa6)}
@@ -268,8 +268,8 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
 addEventListener('appinstalled',()=>{ask=null;$('get').classList.remove('on')});
 if(installed)$('gets').remove();
 const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1);
-const HOW=ios?'<ol><li>Tap the Share button, the square with an arrow pointing up. You may need to tap the three dots first.</li><li>Scroll down and choose <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>, then open Arrow Escape from your home screen.</li></ol>'
- :/Android/.test(ua)?'<ol><li>Open your browser menu, usually three dots.</li><li>Choose <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Open Arrow Escape from your home screen.</li></ol>'
+const HOW=ios?'<ol><li>Tap the Share button, the square with an arrow pointing up. You may need to tap the three dots first.</li><li>Scroll down and choose <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>, then open the game from your home screen.</li></ol>'
+ :/Android/.test(ua)?'<ol><li>Open your browser menu, usually three dots.</li><li>Choose <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Open the game from your home screen.</li></ol>'
  :'<ol><li>In Chrome or Edge, click the install icon at the right end of the address bar.</li><li>In Safari on a Mac, choose <b>File</b>, then <b>Add to Dock</b>.</li></ol>';
 document.querySelectorAll('[data-install]').forEach(b=>b.onclick=async()=>{if(ask){const a=ask;ask=null;a.prompt();const r=await a.userChoice.catch(()=>null);if(r&&r.outcome==='accepted')return}
   $('how').innerHTML=HOW+'<p>Open it once while online and it will work offline after that. On an iPhone, the installed game starts fresh. Use Move your progress, at the end of the level list, to bring your levels along.</p>';$('get').classList.add('on')});
